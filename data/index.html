@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Michishachi's station data</title>
+  <meta name="theme-color" content="#F5F3EC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111619" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://michishachi.pikoulas.com/data/">
+  <link rel="icon" href="/media/favicon.png">
+  <link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="doc">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/" translate="no"><img src="/media/favicon.png" alt="" width="32" height="32">Michishachi</a>
+    <nav aria-label="Help and policies"><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+  </header>
+
+  <main id="main" class="prose">
+<h1>Michishachi's station data</h1>
+<p>The roadside stations (道の駅) on Michishachi's map are the Ministry of Land, Infrastructure, Transport and Tourism's register of them (出典：<a href="https://www.mlit.go.jp/road/Michi-no-Eki/list.html">国土交通省ウェブサイト</a>), placed and described with the regional development bureaus' station pages, <a href="https://www.wikidata.org/">Wikidata</a> (CC0) and <a href="https://www.openstreetmap.org/">OpenStreetMap</a>, © OpenStreetMap contributors, made available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License 1.0</a>.</p>
+<p>Michishachi ships a database made from them: all 1,234 stations. As the licence asks, that database is offered here under the same licence, exactly as the app carries it:</p>
+<p><a class="store" href="/data/stations.tsv.gz" download>stations.tsv.gz</a></p>
+<p>It is tab-separated UTF-8 with a header line, one station per line:</p>
+<ul>
+<li><b>id</b>: the Wikidata id; the OpenStreetMap id (n, w or r and the number) where Wikidata has none; or m and a hash of its prefecture and name where neither has it yet</li>
+<li><b>number</b>: the station's five-digit number where Wikidata gives one, its <b>name</b> and an <b>english</b> one</li>
+<li><b>lat</b> and <b>lon</b>, the <b>prefecture</b>'s number (1 Hokkaidō to 47 Okinawa) and the <b>block</b>: hokkaido, tohoku, kanto, hokuriku, chubu, kinki, chugoku, shikoku or kyushu</li>
+<li><b>registered</b>: the year and month of its registration, and its <b>road</b> in Japanese and English (<b>road_en</b>)</li>
+<li><b>address</b>, its <b>website</b>, and its regional bureau's or block's <b>page</b></li>
+<li><b>hours</b> and <b>closed</b>: as the source writes them, the lines joined with " / "; where <b>hours_from</b> is p they are the bureau page's words, where it is o, OpenStreetMap's opening_hours</li>
+<li><b>opens</b>: the span the station is open most days, in minutes from midnight (510-1140 is 8:30 to 19:00), where the hours give one</li>
+<li><b>facilities</b>, a letter each: e EV charging, o a hot spring, f a footbath, r a restaurant, b a baby room, w Wi-Fi, v an RV park, c a campsite, s a shower, a an ATM</li>
+<li><b>osm</b>: the OpenStreetMap id</li>
+<li><b>shut</b>: the days <b>closed</b> plainly shuts the whole station, read from its words: w and a weekday (1 Sunday to 7 Saturday) every week, n3w4 the third Wednesday of a month, d0101 a date, d1231-0103 a run of dates; holidays' exceptions are left aside, and a rule with a month's exception or a single facility's is not read</li>
+</ul>
+<p>Hours and facilities are read from the bureaus that publish their station pages under the Public Data License 1.0 (Kinki, Shikoku and Kyūshū; Chūgoku's facilities), and from OpenStreetMap; elsewhere a station's own page has them. The prefectures come from <a href="https://www.naturalearthdata.com/">Natural Earth</a>'s boundaries (public domain); a few new stations were placed with the <a href="https://www.gsi.go.jp/">Geospatial Information Authority of Japan</a>'s address search.</p>
+<p>A station that's wrong or missing on the map is best corrected on <a href="https://www.openstreetmap.org/">openstreetmap.org</a> or <a href="https://www.wikidata.org/">Wikidata</a>, where everyone gets the fix; Michishachi picks it up with its next update.</p>
+  </main>
+
+  <footer class="foot">
+    <nav aria-label="More"><a href="/">Michishachi</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/data/" aria-current="page">Station data</a></nav>
+    <p>Michishachi is made by <a href="https://pikoulas.com/">Spyridon Pikoulas</a>. This site sets no cookies and counts no visits.</p>
+  </footer>
+</body>
+</html>

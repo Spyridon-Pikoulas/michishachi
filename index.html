@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Michishachi: your roadside station stamp book and a map of Japan's michi-no-eki, for iPhone</title>
+  <meta name="description" content="Your roadside station stamps and Japan’s 1,234 michi-no-eki, kept by a silver shachihoko. Every station stamp and commemorative ticket photographed and kept, all 1,234 stations on an offline map with their hours, and the regional rallies as checklists.">
+  <meta name="theme-color" content="#F5F3EC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111619" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://michishachi.pikoulas.com/">
+  <meta property="og:title" content="Michishachi">
+  <meta property="og:description" content="Your roadside station stamps and Japan’s 1,234 michi-no-eki, kept by a silver shachihoko.">
+  <meta property="og:image" content="https://michishachi.pikoulas.com/media/icon.jpg">
+  <link rel="icon" href="/media/favicon.png">
+  <link rel="apple-touch-icon" href="/media/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/" translate="no" aria-current="page"><img src="/media/favicon.png" alt="" width="32" height="32">Michishachi</a>
+    <nav aria-label="Help and policies"><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="pitch">
+        <p class="ja" lang="ja">みちしゃち：ドライブのスタンプ帳</p>
+        <h1>Your roadside station stamps and Japan’s 1,234 michi-no-eki, kept by a silver shachihoko.</h1>
+        <p class="lede">Michishachi keeps your roadside station (michi-no-eki) stamps and commemorative tickets: each one photographed and cropped, with the day, the station, what you spent and a note, and all of Japan’s 1,234 stations on the map, even offline, with their hours where the regional bureaus publish them.</p>
+        <div class="get">
+          <p class="store soon">Coming soon to the App Store</p>
+          <p class="note">For iPhone, in Japanese and English. The book and the map are free, for good.</p>
+        </div>
+      </div>
+
+      <figure class="desk">
+        <div class="page" role="img" aria-label="A page of a stamp book: a station's name and the day written beside it, and a blue stamp of a station under the mountains, a road running past it, pressed over the page">
+          <span class="col right" lang="ja">しゃちの丘</span>
+          <span class="col left" lang="ja">令和八年 秋</span>
+          <svg class="stamp" viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="rim" cx="50" cy="50" r="45"/>
+            <circle class="rim thin" cx="50" cy="50" r="40"/>
+            <path d="M18 48 L32 32 L42 42 L56 24 L82 48"/>
+            <path d="M30 62 L50 46 L70 62 M35 58 V70 H65 V58 M46 70 V63 H54 V70"/>
+            <path class="road" d="M14 78 Q50 70 86 78 M50 74 V76"/>
+          </svg>
+        </div>
+        <img class="mascot" src="/media/mascot-leap.webp" alt="Michishachi, a small silver shachihoko with a persimmon neckerchief and a stamp book in his satchel, leaping" width="480" height="480">
+        <figcaption>A made-up station's stamp: no real station's design.</figcaption>
+      </figure>
+    </section>
+    <script>
+      // The stamp is pressed once the page is on screen: on a phone it starts below the fold.
+      (() => {
+        const hero = document.querySelector('.hero');
+        hero.classList.add('waiting');
+        new IntersectionObserver((seen, watch) => {
+          if (!seen[0].isIntersecting) return;
+          watch.disconnect();
+          hero.classList.remove('waiting');
+        }, { threshold: 0.5 }).observe(hero.querySelector('.page'));
+      })();
+    </script>
+
+    <section class="trip" aria-labelledby="trip">
+      <h2 id="trip">The book, the map and the drive</h2>
+      <ol class="screens">
+        <li>
+          <img src="/media/shot-01.webp" alt="Your book: a stamp book and a ticket book on the shelf, Michishachi's count, and the station stamps as pages" width="600" height="1304" loading="lazy">
+          <h3>Every station stamp, kept</h3>
+          <p>Photograph a stamp or a commemorative ticket and it's cropped to the page, with the day, the station, what you spent and a note.</p>
+        </li>
+        <li>
+          <img src="/media/shot-02.webp" alt="The map around Tokyo with its roadside stations, the ones you've stopped at marked, and Michishachi's word on the season" width="600" height="1304" loading="lazy">
+          <h3>All 1,234 stations</h3>
+          <p>Every michi-no-eki on one map, offline, with its hours and whether it's open now where the regional bureaus publish them.</p>
+        </li>
+        <li>
+          <img src="/media/shot-03.webp" alt="A drive along Route 299: the stations on the way, when you'll reach each, and whether it will be open" width="600" height="1304" loading="lazy">
+          <h3>The stations along your drive</h3>
+          <p>Where you're heading, and the stations on the way: when you'll reach each one and whether it'll be open.</p>
+        </li>
+        <li>
+          <img src="/media/shot-04.webp" alt="The Kanto block's rally: its stations on the map, by prefecture, ticked off as you go" width="600" height="1304" loading="lazy">
+          <h3>The rallies as checklists</h3>
+          <p>The nine blocks' stations and each prefecture's, ticked off as you go, with the nearest one left.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="price" aria-labelledby="price">
+      <h2 id="price">Free, and Pro</h2>
+      <div class="offers">
+        <div class="offer">
+          <h3>Free, always</h3>
+          <p>Your book and the map are never behind a paywall.</p>
+          <ul>
+            <li>Every visit, stamp and ticket, in as many books as you keep</li>
+            <li>All 1,234 stations on the map, offline, with their hours where published</li>
+            <li>Nearby, your list, a day's drive and a word when you're close</li>
+            <li>Up to 30 photos of stamps and stations</li>
+            <li>A backup of the whole book, CSV, and your own iCloud for your other iPhones</li>
+          </ul>
+        </div>
+        <div class="offer pro">
+          <h3>Michishachi Pro</h3>
+          <p><span class="amount">$19.99</span> once (¥3,000 in Japan). No subscription. The App Store shows the price in your currency before you buy.</p>
+          <ul>
+            <li><b>The nine blocks and 47 prefectures as checklists,</b> every station on the map and the nearest one left.</li>
+            <li><b>The stations along your drive,</b> open or not when you get there.</li>
+            <li><b>The prefecture map,</b> filling with colour.</li>
+            <li><b>Every photo you like,</b> past the free 30.</li>
+            <li><b>Widgets:</b> your latest stamp and your journey.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="notes">
+      <div>
+        <h2>Yours alone</h2>
+        <p>No account and no server of ours: your book and its photos are on your iPhone, and in your own iCloud only if you turn it on. Only the part of the map you're looking at goes to Apple Maps, to draw it, a drive's start and end to Apple Maps, for the route, and a visit's station and day to Apple Weather, for that day's weather. <a href="/privacy/">The privacy policy</a> says what is kept and where.</p>
+      </div>
+      <div>
+        <h2>The map's stations</h2>
+        <p>The stations are the Ministry of Land, Infrastructure, Transport and Tourism's register, placed and described with the regional bureaus' pages, Wikidata and OpenStreetMap, © OpenStreetMap contributors. The stations as the app ships them are <a href="/data/">free to download under the Open Database License</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <nav aria-label="More"><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/data/">Station data</a><a href="mailto:spyridwn.pd@gmail.com">spyridwn.pd@gmail.com</a></nav>
+    <p>Michishachi is made by <a href="https://pikoulas.com/">Spyridon Pikoulas</a>. This site sets no cookies and counts no visits. Michishachi is our own shachihoko, not any station's or road's; his pictures were made with AI image generation.</p>
+    <p>「道の駅」 is a registered trademark of the Ministry of Land, Infrastructure, Transport and Tourism; Michishachi is not connected with the Ministry or any 道の駅 association (道の駅連絡会). Stations: 出典：国土交通省ウェブサイト, the regional development bureaus' sites, Wikidata and © OpenStreetMap contributors. Apple, iPhone, Apple Maps, Apple Weather and App Store are trademarks of Apple Inc.</p>
+  </footer>
+</body>
+</html>
